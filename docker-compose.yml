@@ -1,16 +1,18 @@
 services:
-  db:
-    image: postgres:15-alpine
-    container_name: web_obsidian_db
-    restart: always
-    environment:
-      POSTGRES_USER: user
-      POSTGRES_PASSWORD: password
-      POSTGRES_DB: web_obsidian
+  backend:
+    build: ./backend
+    container_name: web_obsidian_backend
     ports:
-      - "5432:5432"
+      - "8000:8000"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - ./backend/data:/app/data
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:///./data/web_obsidian.db
 
-volumes:
-  postgres_data:
+  frontend:
+    build: ./frontend
+    container_name: web_obsidian_frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend

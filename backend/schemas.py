@@ -17,7 +17,7 @@ class NoteBase(BaseModel):
     folder: Optional[str] = ""
 
 class NoteCreate(NoteBase):
-    pass
+    metadata: Optional[dict] = {}
 
 class NoteUpdate(NoteBase):
     pass
@@ -33,6 +33,7 @@ class NoteSimple(BaseModel):
     id: UUID
     title: str
     folder: Optional[str] = ""
+    position: int = 0 # 순서 필드 추가
     updated_at: datetime
     tags: List[TagSimple] = []
     model_config = ConfigDict(from_attributes=True)
@@ -45,9 +46,15 @@ class BacklinkItem(BaseModel):
 
 class NoteDetail(NoteBase):
     id: UUID
+    title: str
+    content: str
+    folder: Optional[str] = ""
+    position: int = 0
+    metadata: dict = {} # 속성 필드 추가
     created_at: datetime
     updated_at: datetime
     backlinks: List[BacklinkItem] = []
+    unlinked_mentions: List[NoteSimple] = [] # 추천 링크 필드 추가
     tags: List[TagSimple] = []
     model_config = ConfigDict(from_attributes=True)
 

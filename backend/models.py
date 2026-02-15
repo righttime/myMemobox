@@ -19,6 +19,7 @@ class Note(Base):
     title: Mapped[str] = mapped_column(String(255), unique=True, index=True)
     folder: Mapped[str] = mapped_column(String(255), default="", index=True)
     content: Mapped[str] = mapped_column(Text, default="")
+    position: Mapped[int] = mapped_column(default=0) # 추가된 순서 필드
     metadata_json: Mapped[dict] = mapped_column(JSON, default=dict)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)

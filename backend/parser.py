@@ -4,7 +4,7 @@ from typing import List, Tuple
 class WikiLinkExtractor:
     # ... (기존 LINK_PATTERN 동일)
     LINK_PATTERN = re.compile(r"\[\[(.*?)\]\]")
-    TAG_PATTERN = re.compile(r"(?:^|\s)#([a-zA-Z가-힣0-9_]+)")
+    TAG_PATTERN = re.compile(r"#([a-zA-Z가-힣0-9_]+)")
 
     @classmethod
     def extract_links(cls, content: str) -> List[Tuple[str, str | None]]:

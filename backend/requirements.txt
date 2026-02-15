@@ -11,3 +11,5 @@ passlib[bcrypt]
 pytest
 pytest-asyncio
 httpx
+google-genai
+python-dotenv
